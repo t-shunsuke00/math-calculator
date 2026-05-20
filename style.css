@@ -1,0 +1,264 @@
+:root {
+    /* ダークモード基調のカラーパレット */
+    --bg-color: #0d1117;
+    --calc-bg: #161b22;
+    --graph-bg: #161b22;
+    
+    --btn-bg: #21262d;
+    --btn-hover: #30363d;
+    --btn-active: #484f58;
+    
+    /* 関数用ボタンの色 */
+    --btn-func: #30363d;
+    --btn-func-hover: #484f58;
+    
+    /* 演算子・＝・グラフ描画用のアクティブカラー */
+    --btn-primary: #1f6feb;
+    --btn-primary-hover: #388bfd;
+    
+    /* AC/DEL等 */
+    --btn-danger: #da3633;
+    --btn-danger-hover: #f85149;
+    
+    --text-color: #c9d1d9;
+    --text-muted: #8b949e;
+    --border-color: #30363d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'BIZ UDPGothic', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* コンテナ全体：レスポンシブに2カラム/1カラム切替 */
+.app-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1100px;
+    width: 100%;
+    flex-wrap: wrap; /* スマホ時は折り返す */
+}
+
+/* 電卓本体 */
+.calculator {
+    flex: 1;
+    background-color: var(--calc-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 320px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ディスプレイ領域 */
+.display {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(0,0,0,0.2);
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* DEG/RAD ラジオボタンスイッチ */
+.angle-toggle {
+    display: flex;
+    background-color: var(--btn-bg);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.angle-toggle input {
+    display: none;
+}
+
+.angle-toggle label {
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    transition: 0.2s;
+}
+
+.angle-toggle input:checked + label {
+    background-color: var(--btn-primary);
+    color: #fff;
+}
+
+/* グラフ描画ボタン */
+.graph-btn {
+    background-color: var(--btn-primary);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.graph-btn:hover {
+    background-color: var(--btn-primary-hover);
+}
+
+/* 数式と結果の表示エリア */
+.expression-area {
+    min-height: 40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+
+.result-area {
+    min-height: 50px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+
+.expression-display {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+}
+
+.result-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* ボタン群 (5列 Grid) */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 15px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-family: inherit;
+    border-radius: 8px;
+    min-height: 50px;
+    cursor: pointer;
+    transition: background-color 0.1s, transform 0.1s;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn.func {
+    background-color: var(--btn-func);
+    font-size: 1rem;
+}
+
+.btn.operator, .btn.equals {
+    background-color: var(--btn-primary);
+    color: white;
+    font-size: 1.3rem;
+}
+
+.btn.clear, .btn.delete {
+    background-color: var(--btn-danger);
+    color: white;
+}
+
+.btn:hover { background-color: var(--btn-hover); }
+.btn.func:hover { background-color: var(--btn-func-hover); }
+.btn.operator:hover, .btn.equals:hover { background-color: var(--btn-primary-hover); }
+.btn.clear:hover, .btn.delete:hover { background-color: var(--btn-danger-hover); }
+
+/* Gridの結合 */
+.span-2 { grid-column: span 2; }
+.span-1-vert { grid-row: span 2; }
+
+/* 変数xのボタン */
+.var-x {
+    color: var(--btn-primary-hover);
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* グラフ表示セクション */
+.graph-section {
+    flex: 1;
+    background-color: var(--graph-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    min-width: 320px;
+}
+
+.graph-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.graph-formula {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    min-height: 1.5em;
+}
+
+.graph-container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    background-color: #fff; /* グラフが見やすいように白背景 */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+        padding: 10px;
+    }
+    
+    .btn {
+        min-height: 45px;
+        font-size: 1rem;
+    }
+}
